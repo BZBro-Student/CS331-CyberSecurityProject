@@ -1,5 +1,5 @@
 import tensorflow as tf
-from tensorflow.keras import layers, models
+from keras import layers, models
 
 
 def build_sender_model(train_ds: tf.data.Dataset) -> tf.keras.Model:
@@ -79,9 +79,14 @@ def build_text_model(train_ds: tf.data.Dataset, part_name: str, max_tokens: int,
     return model
 
 
-def build_url_model(train_ds: tf.data.Dataset | None = None) -> tf.keras.Model:
+def build_url_model(train_ds: tf.data.Dataset) -> tf.keras.Model:
+    norm = layers.Normalization()
+    norm.adapt(train_ds.map(lambda x, _: x["urls"]).prefetch(tf.data.AUTOTUNE))
+
     inputs = layers.Input(shape=(1,), dtype=tf.float32, name="urls")
-    outputs = layers.Dense(1, activation="sigmoid", name="urls_prob")(inputs)
+    x = norm(inputs)
+    x = layers.Dense(16, activation="relu", name="urls_feat")(x)
+    outputs = layers.Dense(1, activation="sigmoid", name="urls_prob")(x)
 
     model = models.Model(inputs, outputs, name="urls_model")
     model.compile(
