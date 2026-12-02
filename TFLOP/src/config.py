@@ -1,3 +1,4 @@
+# config.py
 import os
 from pathlib import Path
 from dotenv import load_dotenv
@@ -5,18 +6,22 @@ from dotenv import load_dotenv
 load_dotenv()
 
 DATA = os.getenv("DATASETURL")
-MODELDIR = Path("models")
-MODELDIR.mkdir(parents=True, exist_ok=True)
 
-MODELPATH = {
-    "sender": MODELDIR / "sender_model.keras",
-    "subject": MODELDIR / "subject_model.keras",
-    "body": MODELDIR / "body_model.keras",
-    "urls": MODELDIR / "urls_model.keras",
-    "ensemble": MODELDIR / "phishing_ensemble.keras",
+BASE_DIR = Path(__file__).resolve().parent
+SAVE_DIR = BASE_DIR / "saved_models"
+SAVE_DIR.mkdir(parents=True, exist_ok=True)
+
+WEIGHTS_FILE = BASE_DIR / "weights.json"
+
+MODEL_PATHS = {
+    "sender": SAVE_DIR / "sender_model.keras",
+    "subject": SAVE_DIR / "subject_model.keras",
+    "body": SAVE_DIR / "body_model.keras",
+    "urls": SAVE_DIR / "urls_model.keras",
+    "ensemble": SAVE_DIR / "phishing_ensemble.keras",
 }
 
-MODELWEIGHT = {
+DEFAULT_MODEL_WEIGHTS = {
     "sender": 0.25,
     "subject": 0.25,
     "body": 0.25,

@@ -1,3 +1,5 @@
+# model.py
+
 import tensorflow as tf
 from keras import layers, models
 
@@ -98,3 +100,22 @@ def build_url_model(train_ds: tf.data.Dataset) -> tf.keras.Model:
         ],
     )
     return model
+
+def build_multi_output_ensemble(
+    sender_model: tf.keras.Model,
+    subject_model: tf.keras.Model,
+    body_model: tf.keras.Model,
+    urls_model: tf.keras.Model,
+) -> tf.keras.Model:
+    """Combines the 4 trained sub-models into a single inference graph with 4 named outputs."""
+    submodels = [sender_model, subject_model, body_model, urls_model]
+    return models.Model(
+        inputs=[m.input for m in submodels],
+        outputs={
+            "sender": sender_model.output,
+            "subject": subject_model.output,
+            "body": body_model.output,
+            "urls": urls_model.output,
+        },
+        name="phishing_ensemble",
+    )    
