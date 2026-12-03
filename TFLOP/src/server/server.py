@@ -3,7 +3,11 @@ import tornado
 
 class MainHandler(tornado.web.RequestHandler):
     def get(self):
-        self.write("Hello world!")
+        fd = open("./src/frontend/index.html", "r")
+        self.write(fd.read())
+        self.flush()
+        self.set_status(200)
+        self.finish()
 
 async def main():
     application = tornado.web.Application([
