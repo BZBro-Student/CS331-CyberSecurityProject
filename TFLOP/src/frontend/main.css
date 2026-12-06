@@ -1,0 +1,22 @@
+main {
+    font-family: "Noto Sans", sans-serif;
+    width: 100%;
+}
+
+h1 {
+    text-align: center;
+}
+
+form {
+    display: grid;
+    grid-template-columns: 100%;
+    grid-template-rows: 1fr 2fr 1fr 2fr 1fr auto;
+}
+
+input {
+    margin-bottom: 3rem;
+}
+
+textarea {
+    height: 10rem;
+}
