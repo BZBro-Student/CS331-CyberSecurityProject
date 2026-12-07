@@ -1,0 +1,33 @@
+body {
+    font-family: sans-serif;
+    max-width: 400px;
+    margin: 50px auto;
+    padding: 0 15px;
+}
+
+h1 {
+    text-align: center;
+}
+
+label {
+    display: block;
+    margin-top: 12px;
+}
+
+input[type="text"],
+textarea {
+    width: 100%;
+    padding: 8px;
+    margin-top: 4px;
+    box-sizing: border-box;
+}
+
+textarea {
+    height: 120px;
+}
+
+label[for="url"],
+input[type="checkbox"] {
+    display: inline;
+    width: auto;
+}
