@@ -1,3 +1,5 @@
+# email.py
+
 from urllib.parse import urlparse
 
 class Email:

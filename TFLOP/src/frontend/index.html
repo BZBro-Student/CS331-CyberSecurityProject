@@ -20,7 +20,47 @@
 
         <label for="body">Body:</label>
         <textarea id="body" name="body" required></textarea>
+
+        <h2>Weights:</h2>
+
+        <div class="slider-row">
+            <label for="weight-sender">Sender Model:</label>
+            <input type="range" id="weight-sender" class="weight-slider" data-model="sender" min="0" max="1" step="0.01"
+                value="0.25" />
+            <span class="weight-display" id="val-sender">0.25 (25%)</span>
+        </div>
+
+        <div class="slider-row">
+            <label for="weight-subject">Subject Model:</label>
+            <input type="range" id="weight-subject" name="weight_subject" class="weight-slider" data-model="subject"
+                min="0" max="1" step="0.01" value="0.25" />
+            <span class="weight-display" id="val-subject">0.25 (25%)</span>
+        </div>
+
+        <div class="slider-row">
+            <label for="weight-url">URL Model:</label>
+            <input type="range" id="weight-url" name="weight_url" class="weight-slider" data-model="url" min="0" max="1"
+                step="0.01" value="0.25" />
+            <span class="weight-display" id="val-url">0.25 (25%)</span>
+        </div>
+
+        <div class="slider-row">
+            <label for="weight-body">Body Model:</label>
+            <input type="range" id="weight-body" name="weight_body" class="weight-slider" data-model="body" min="0"
+                max="1" step="0.01" value="0.25" />
+            <span class="weight-display" id="val-body">0.25 (25%)</span>
+        </div>
+
+        <div class="slider-row">
+            <label for="threshold-body">Threshold:</label>
+            <input type="range" id="threshold-body" name="threshold_body" class="threshold-slider" data-model="body"
+                min="0" max="1" step="0.01" value="0.80" />
+            <span class="threshold-display" id="val-threshold-body">0.80 (80%)</span>
+        </div>
+
+        <button type="submit">Submit</button>
     </form>
+
 </body>
 
 </html>
