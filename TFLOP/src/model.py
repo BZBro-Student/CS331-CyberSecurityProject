@@ -1,28 +1,35 @@
 # model.py
 
 import tensorflow as tf
-from keras import layers, models
+from keras import layers, models, saving
+
+@saving.register_keras_serializable()
+class CombineEmailParts(layers.Layer):
+    def call(self, inputs):
+        urls_str = tf.strings.as_string(tf.cast(inputs["urls"], tf.int32))
+        return tf.strings.join(
+            [inputs["sender"], inputs["subject"], inputs["body"], urls_str],
+            separator=" ",
+        )
+
+    def compute_output_shape(self, input_shape):
+        return (input_shape["sender"][0], 1)
 
 
 def build_singulartest_model(
     train_ds: tf.data.Dataset,
-    max_tokens: int = 20000,
-    seq_len: int = 512,
+    max_tokens: int = 25000,
+    seq_len: int = 350,
 ) -> tf.keras.Model:
-
-    def combine_features(x):
-        urls_str = tf.strings.as_string(tf.cast(x["urls"], tf.int32))
-        return tf.strings.join(
-            [x["sender"], x["subject"], x["body"], urls_str],
-            separator=" "
-        )
+    """Monolithic baseline model that treats the entire email as a single combined input."""
+    combiner = CombineEmailParts(name="combine_email_parts")
 
     vec = layers.TextVectorization(
         max_tokens=max_tokens,
         output_mode="int",
         output_sequence_length=seq_len,
     )
-    vec.adapt(train_ds.map(lambda x, _: combine_features(x)).prefetch(tf.data.AUTOTUNE))
+    vec.adapt(train_ds.map(lambda x, _: combiner(x)).prefetch(tf.data.AUTOTUNE))
 
     inputs = {
         "sender": layers.Input(shape=(1,), dtype=tf.string, name="sender"),
@@ -30,7 +37,8 @@ def build_singulartest_model(
         "body": layers.Input(shape=(1,), dtype=tf.string, name="body"),
         "urls": layers.Input(shape=(1,), dtype=tf.float32, name="urls"),
     }
-    combined_text = layers.Lambda(combine_features, name="combine_email_parts")(inputs)
+
+    combined_text = combiner(inputs)
 
     x = vec(combined_text)
     x = layers.Embedding(max_tokens, 128)(x)
@@ -52,7 +60,6 @@ def build_singulartest_model(
         ],
     )
     return model
-
 
 def build_sender_model(train_ds: tf.data.Dataset) -> tf.keras.Model:
     #sets the settings for text vectoring

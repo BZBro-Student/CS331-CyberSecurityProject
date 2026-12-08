@@ -19,11 +19,12 @@ MODEL_PATHS = {
     "body": SAVE_DIR / "body_model.keras",
     "urls": SAVE_DIR / "urls_model.keras",
     "ensemble": SAVE_DIR / "phishing_ensemble.keras",
+    "singular": SAVE_DIR / "singulartest_model.keras",
 }
 
 DEFAULT_MODEL_WEIGHTS = {
-    "sender": 0.25,
-    "subject": 0.25,
-    "body": 0.25,
-    "urls": 0.25,
+        "sender": 0.20,
+        "subject": 0.25,
+        "body": 0.55,
+        "urls": 0.00,
 }
