@@ -4,6 +4,56 @@ import tensorflow as tf
 from keras import layers, models
 
 
+def build_singulartest_model(
+    train_ds: tf.data.Dataset,
+    max_tokens: int = 20000,
+    seq_len: int = 512,
+) -> tf.keras.Model:
+
+    def combine_features(x):
+        urls_str = tf.strings.as_string(tf.cast(x["urls"], tf.int32))
+        return tf.strings.join(
+            [x["sender"], x["subject"], x["body"], urls_str],
+            separator=" "
+        )
+
+    vec = layers.TextVectorization(
+        max_tokens=max_tokens,
+        output_mode="int",
+        output_sequence_length=seq_len,
+    )
+    vec.adapt(train_ds.map(lambda x, _: combine_features(x)).prefetch(tf.data.AUTOTUNE))
+
+    inputs = {
+        "sender": layers.Input(shape=(1,), dtype=tf.string, name="sender"),
+        "subject": layers.Input(shape=(1,), dtype=tf.string, name="subject"),
+        "body": layers.Input(shape=(1,), dtype=tf.string, name="body"),
+        "urls": layers.Input(shape=(1,), dtype=tf.float32, name="urls"),
+    }
+    combined_text = layers.Lambda(combine_features, name="combine_email_parts")(inputs)
+
+    x = vec(combined_text)
+    x = layers.Embedding(max_tokens, 128)(x)
+    x = layers.SpatialDropout1D(0.2)(x)
+    x = layers.Conv1D(128, kernel_size=5, activation="relu")(x)
+    x = layers.GlobalMaxPooling1D()(x)
+    x = layers.Dense(64, activation="relu")(x)
+    x = layers.Dropout(0.3)(x)
+
+    outputs = layers.Dense(1, activation="sigmoid", name="singular_prob")(x)
+
+    model = models.Model(inputs=inputs, outputs=outputs, name="singulartest_model")
+    model.compile(
+        optimizer="adam",
+        loss="binary_crossentropy",
+        metrics=[
+            tf.keras.metrics.AUC(name="auc"),
+            tf.keras.metrics.AUC(curve="PR", name="pr_auc"),
+        ],
+    )
+    return model
+
+
 def build_sender_model(train_ds: tf.data.Dataset) -> tf.keras.Model:
     #sets the settings for text vectoring
     vec = layers.TextVectorization(
