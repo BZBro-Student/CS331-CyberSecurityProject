@@ -1,15 +1,33 @@
-# TBD
-```txt
-Project Name: TBD
-Project Description:
-GUI Client that allows user to double check scam emails against a tensor flow model
-trained on scam email data. The goal of the project is to provide a secure way to
-provide some ease of mind while using email which is a common attack point for
-spams,scams, and shams (oof bars)
-```
+# TFLOP
+A Machine Learning based spam/phishing detector built with TensorFlow, Keras, and Scikit. UI served via a Tornado webserver.
 
 Dependencies:
 
-Kagglehub
-Tensorflow
+tensorflow
+keras
+numpy
+pandas
+scikit-learn
+kagglehub
 python-dotenv
+tornado
+
+# Setup
+## 1. Install Dependencies:
+```bash
+pip install -r requirements.txt
+```
+## 2. Configure .env
+```bash
+KAGGLE_API_TOKEN=
+DATASETURL=naserabdullahalam/phishing-email-dataset
+```
+# Usage
+## Train
+```bash
+python -m src.train
+```
+## Start Server
+```bash
+python -m src.server.server
+```
