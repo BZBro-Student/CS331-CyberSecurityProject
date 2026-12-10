@@ -1,10 +1,31 @@
 import asyncio
 import tornado
 
+from ..email import Email
+from ..prediction import PhishingPredictor
+
 class MainHandler(tornado.web.RequestHandler):
+    def __init__(self, application, request):
+        super().__init__(application, request)
+        self.predictor = PhishingPredictor()
+
     def get(self):
         fd = open("./src/frontend/index.html", "r")
         self.write(fd.read())
+        self.flush()
+        self.set_status(200)
+        self.finish()
+
+    def post(self):
+        fd = open("./src/frontend/result.html", "r")
+        template = tornado.template.Template(fd.read())
+        sender = self.get_body_argument('sender')
+        subject = self.get_body_argument('subject')
+        body = self.get_body_argument('body')
+        email = Email(body, sender, subject)
+        score = self.predictor.predict_email(email)
+        content = template.generate(score=score)
+        self.write(content)
         self.flush()
         self.set_status(200)
         self.finish()
