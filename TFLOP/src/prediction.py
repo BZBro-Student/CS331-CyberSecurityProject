@@ -3,6 +3,8 @@ import json
 from pathlib import Path
 import numpy as np
 import tensorflow as tf
+
+from src.email import Email
 from . import config
 
 
@@ -47,10 +49,7 @@ class PhishingPredictor:
 
     def predict_email(
         self,
-        sender: str,
-        subject: str,
-        body: str,
-        urls: float | int,
+        email: Email,
         weights: dict[str, float] | None = None,
     ) -> dict:
         """Score a single email and return the final probability plus per-model breakdown."""
@@ -60,10 +59,10 @@ class PhishingPredictor:
 
         # Match the exact (1, 1) input shapes used during training in data.py
         inputs = {
-            "sender": tf.constant([[sender]], dtype=tf.string),
-            "subject": tf.constant([[subject]], dtype=tf.string),
-            "body": tf.constant([[body]], dtype=tf.string),
-            "urls": tf.constant([[float(urls)]], dtype=tf.float32),
+            "sender": tf.constant([[email.sender]], dtype=tf.string),
+            "subject": tf.constant([[email.subject]], dtype=tf.string),
+            "body": tf.constant([[email.body]], dtype=tf.string),
+            "urls": tf.constant([[float(email.urls)]], dtype=tf.float32),
         }
 
         outputs = self.model(inputs, training=False)
