@@ -39,10 +39,20 @@ class CSSHandler(tornado.web.RequestHandler):
         self.set_status(200)
         self.finish()
 
+class JSHandler(tornado.web.RequestHandler):
+    def get(self):
+        fd = open("./src/frontend/index.js", "r")
+        self.set_header("Content-Type", "application/javascript")
+        self.write(fd.read())
+        self.flush()
+        self.set_status(200)
+        self.finish()
+
 async def main():
     application = tornado.web.Application([
         (r"/", MainHandler),
         (r"/index.css", CSSHandler),
+        (r"/index.js", JSHandler)
     ])
     application.listen(5000)
     print("Server running at http://localhost:5000")
