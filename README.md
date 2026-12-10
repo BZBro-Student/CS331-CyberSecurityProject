@@ -29,5 +29,6 @@ python -m src.train
 ```
 ## Start Server
 ```bash
+cd TFLOP
 python -m src.server.server
 ```
