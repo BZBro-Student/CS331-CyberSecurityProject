@@ -4,7 +4,7 @@ from pathlib import Path
 import numpy as np
 import tensorflow as tf
 
-from src.email import Email
+from src.email_parse import Email
 from . import config
 
 

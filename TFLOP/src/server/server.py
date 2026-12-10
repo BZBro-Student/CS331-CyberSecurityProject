@@ -1,7 +1,7 @@
 import asyncio
 import tornado
 
-from ..email import Email
+from ..email_parse import Email
 from ..prediction import PhishingPredictor
 
 class MainHandler(tornado.web.RequestHandler):
