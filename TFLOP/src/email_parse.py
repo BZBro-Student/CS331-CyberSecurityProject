@@ -7,9 +7,9 @@ class Email:
         self.body = body
         self.sender = sender
         self.subject = subject
-        self.urls = self._extract_urls(body)
+        self.urls = 0 if len(self._extract_urls(body)) == 0 else 1
 
-    def _extract_urls(body: str):
+    def _extract_urls(self, body: str):
         urls = []
         for token in body.split():
             parsed = urlparse(token)
