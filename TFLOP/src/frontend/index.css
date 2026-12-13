@@ -1,6 +1,5 @@
 body {
     font-family: sans-serif;
-    max-width: 400px;
     margin: 50px auto;
     padding: 0 15px;
 }
@@ -11,7 +10,6 @@ h1 {
 
 label {
     display: block;
-    margin-top: 12px;
 }
 
 input[type="text"],
@@ -26,8 +24,43 @@ textarea {
     height: 120px;
 }
 
-label[for="url"],
-input[type="checkbox"] {
+main {
+    display: grid;
+    grid-template-columns: 50% 50%;
+    grid-template-rows: 1fr;
+    align-items: center;
+}
+
+section {
+    width: 80%;
+    height: 100%;
+    margin: auto;
+    display: grid;
+    grid-template-rows: 20% 80%;
+}
+
+.slider-row {
+    padding-top: 1.5rem;
+}
+
+.slider-input {
+    display: flex;
+    align-items: center;
+}
+
+.slider-input span {
+    padding-left: 1rem;
+}
+
+.email-fields label {
+    padding-top: 1rem;
+}
+
+.url-field {
+    display: block;
+    margin-top: 1rem;
+}
+
+.url-field * {
     display: inline;
-    width: auto;
 }

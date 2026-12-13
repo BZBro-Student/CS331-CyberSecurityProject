@@ -12,6 +12,6 @@ const updateValueOnSliderChange = (sliderId, valId) => {
 
     slider.addEventListener("input", e => {
         val.value = slider.value
-        val.innerHTML = slider.value + "%"
+        val.innerHTML = Math.round(slider.value * 100) + "%"
     })
 }
