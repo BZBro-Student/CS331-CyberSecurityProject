@@ -21,11 +21,16 @@ class EmailHandler(tornado.web.RequestHandler):
 
     def post(self):
         requestArgs = json.loads(self.request.body)
-        sender = requestArgs['sender']
-        subject = requestArgs['subject']
-        body = requestArgs['body']
+        
+        emailArgs = requestArgs['email']
+        sender = emailArgs['sender']
+        subject = emailArgs['subject']
+        body = emailArgs['body']
         email = Email(body, sender, subject)
-        score = self.predictor.predict_email(email)
+
+        weightArgs = requestArgs['weights']
+
+        score = self.predictor.predict_email(email, weightArgs)
         self.write(score)
         self.flush()
         self.set_status(200)

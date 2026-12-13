@@ -12,8 +12,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
     setInterval(() => {
         const email = getEmailFieldValues()
+        const weights = getWeightsFromSliders()
         if (email !== null) {
-            getEmailScore(email).then(score => {
+            getEmailScore(email, weights).then(score => {
                 updateEmailScore(score)
             })
         }
@@ -73,13 +74,16 @@ const getEmailFieldValues = () => {
     return email
 }
 
-const getEmailScore = async email => {
+const getEmailScore = async (email, weights) => {
     const response = await fetch("/email", {
         method: "POST",
         headers: {
             "Content-Type": "application/json",
         },
-        body: JSON.stringify(email)
+        body: JSON.stringify({
+            email,
+            weights
+        })
     })
     return await response.json()
 }
@@ -96,4 +100,18 @@ const updateEmailScore = scores => {
     subject.innerHTML = (scores.breakdown.subject * 100).toPrecision(6) + "%"
     url.innerHTML = (scores.breakdown.urls * 100).toPrecision(6) + "%"
     body.innerHTML = (scores.breakdown.body * 100).toPrecision(6) + "%"
+}
+
+const getWeightsFromSliders = () => {
+    const sender = Number.parseFloat(document.getElementById("weight-sender").value)
+    const subject = Number.parseFloat(document.getElementById("weight-subject").value)
+    const urls = Number.parseFloat(document.getElementById("weight-url").value)
+    const body = Number.parseFloat(document.getElementById("weight-body").value)
+
+    return {
+        sender,
+        subject,
+        urls,
+        body
+    }
 }
