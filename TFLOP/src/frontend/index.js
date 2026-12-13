@@ -1,4 +1,4 @@
-const UPDATE_INTERVAL = 1000
+const UPDATE_INTERVAL = 2000
 
 document.addEventListener("DOMContentLoaded", () => {
     updateValueOnSliderChange("weight-sender", "val-sender")
@@ -13,7 +13,9 @@ document.addEventListener("DOMContentLoaded", () => {
     setInterval(() => {
         const email = getEmailFieldValues()
         if (email !== null) {
-            getEmailScore(email)
+            getEmailScore(email).then(score => {
+                updateEmailScore(score)
+            })
         }
     }, UPDATE_INTERVAL)
 })
@@ -79,6 +81,19 @@ const getEmailScore = async email => {
         },
         body: JSON.stringify(email)
     })
-    const json = await response.json()
-    console.log(json)
+    return await response.json()
+}
+
+const updateEmailScore = scores => {
+    const score = document.getElementById("score")
+    const sender = document.getElementById("sender-breakdown")
+    const subject = document.getElementById("subject-breakdown")
+    const url = document.getElementById("url-breakdown")
+    const body = document.getElementById("body-breakdown")
+
+    score.innerHTML = (scores.score * 100).toPrecision(6) + "%"
+    sender.innerHTML = (scores.breakdown.sender * 100).toPrecision(6) + "%"
+    subject.innerHTML = (scores.breakdown.subject * 100).toPrecision(6) + "%"
+    url.innerHTML = (scores.breakdown.urls * 100).toPrecision(6) + "%"
+    body.innerHTML = (scores.breakdown.body * 100).toPrecision(6) + "%"
 }
