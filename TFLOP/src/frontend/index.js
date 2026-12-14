@@ -7,9 +7,6 @@ document.addEventListener("DOMContentLoaded", () => {
     updateValueOnSliderChange("weight-body", "val-body")
     updateValueOnSliderChange("threshold-body", "val-threshold-body")
 
-    const urlFieldElement = document.getElementById("url")
-    updateURLFieldValue(urlFieldElement)
-
     setInterval(() => {
         const email = getEmailFieldValues()
         const weights = getWeightsFromSliders()
@@ -28,16 +25,6 @@ const updateValueOnSliderChange = (sliderId, valId) => {
     slider.addEventListener("input", e => {
         val.value = slider.value
         val.innerHTML = Math.round(slider.value * 100) + "%"
-    })
-}
-
-const updateURLFieldValue = urlFieldElement => {
-    urlFieldElement.addEventListener("click", () => {
-        if (urlFieldElement.getAttribute("value") === "checked") {
-            urlFieldElement.setAttribute("value", "unchecked")
-        } else {
-            urlFieldElement.setAttribute("value", "checked")
-        }
     })
 }
 
