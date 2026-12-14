@@ -34,7 +34,6 @@ const getEmailFieldValues = () => {
     const senderFieldElement = document.getElementById("sender")
     const subjectFieldElement = document.getElementById("subject")
     const bodyFieldElement = document.getElementById("body")
-    const urlFieldElement = document.getElementById("url")
 
     let email = {}
 
@@ -55,8 +54,6 @@ const getEmailFieldValues = () => {
     } else {
         email.body = bodyFieldElement.value
     }
-
-    email.hasUrl = urlFieldElement.getAttribute("value") === "checked"
 
     return email
 }
